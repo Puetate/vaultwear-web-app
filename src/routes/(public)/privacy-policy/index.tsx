@@ -1,6 +1,6 @@
 import { useMantineColorScheme } from "@mantine/core";
 import { createFileRoute } from "@tanstack/react-router";
-import { privacyPolicyData } from "./data/privacyPolicyData";
+import { privacyPolicyData } from "./@data/privacyPolicyData";
 
 export const Route = createFileRoute("/(public)/privacy-policy/")({
   component: RouteComponent
