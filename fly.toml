@@ -1,0 +1,22 @@
+# fly.toml app configuration file generated for vaultwear-web-app-damp-morning-7547 on 2025-09-08T10:47:39-05:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'vaultwear-web-app-damp-morning-7547'
+primary_region = 'bog'
+
+[build]
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
