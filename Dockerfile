@@ -2,7 +2,6 @@
 
 # Adjust NODE_VERSION as desired
 ARG NODE_VERSION=22.14.0
-ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
 
 FROM node:${NODE_VERSION}-slim AS base
 
@@ -17,6 +16,7 @@ ENV NODE_ENV="production"
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build
+ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
 
 # Install packages needed to build node modules
 RUN apt-get update -qq && \
