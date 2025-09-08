@@ -40,7 +40,8 @@ FROM nginx
 # Copy built application
 COPY --from=build /app/dist /usr/share/nginx/html
 
+ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
+
 # Start the server by default, this can be overwritten at runtime
 EXPOSE 80
 CMD [ "/usr/sbin/nginx", "-g", "daemon off;" ]
-ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
