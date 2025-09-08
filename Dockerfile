@@ -2,6 +2,8 @@
 
 # Adjust NODE_VERSION as desired
 ARG NODE_VERSION=22.14.0
+ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
+
 FROM node:${NODE_VERSION}-slim AS base
 
 LABEL fly_launch_runtime="Vite"
@@ -40,7 +42,6 @@ FROM nginx
 # Copy built application
 COPY --from=build /app/dist /usr/share/nginx/html
 
-ARG VITE_API_URL="https://vaultwear-backend.fly.dev/api"
 
 # Start the server by default, this can be overwritten at runtime
 EXPOSE 80
